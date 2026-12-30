@@ -5,5 +5,6 @@ def manhattan_distance(x: list, y: list) -> float:
     Returns the Manhattan distance as a Python float.
     """
     # Write code here
-    result = np.subtract(x, y)
-    return float(np.sum(np.abs(result)))
+    x = np.array(x)
+    y = np.array(y)
+    return np.linalg.norm(np.subtract(x,y), ord=1)
