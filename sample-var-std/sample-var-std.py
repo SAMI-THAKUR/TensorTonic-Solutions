@@ -5,10 +5,12 @@ def sample_var_std(x: list) -> dict:
     Returns a dictionary with variance and standard_deviation.
     """
     # Write code here
-    x_ = np.mean(x)
-    x_diff = x - x_
-    var = np.sum(x_diff ** 2) / (len(x)-1)
+    x = np.array(x)
+    x_mean = np.mean(x)
+    (x_x_mean) = x - x_mean
+    s_2 = np.sum(np.pow(x_x_mean,2))/(len(x)-1)
+    s = np.sqrt(s_2)
     return {
-        "variance" : float(var),
-        "standard_deviation" : float(np.sqrt(var))
+        "variance" : s_2,
+        "standard_deviation" : s
     }
